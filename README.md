@@ -2,6 +2,8 @@
 
 A true story from a freshers orientation.
 
+Read it as a page: <https://poojandave-stack.github.io/chaitu-piano-cord/>
+
 Chaitu was supposed to play the piano in front of the whole batch. He walked up,
 sat down at the keyboard, adjusted the stool, put his hands in position, and
 waited for his cue.
