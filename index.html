@@ -114,6 +114,37 @@
 </p>
 </main>
 
+<div class="egg" id="egg">
+  <button type="button" class="egg-btn" id="sankhanil" aria-describedby="sankhanil-note">
+    <svg viewBox="0 0 120 150" role="img" aria-label="Sankhanil, a small guy holding a guitar">
+      <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M52 108 L48 134" />
+        <path d="M68 108 L74 134" />
+        <path d="M44 136 h8" />
+        <path d="M72 136 h8" />
+        <rect x="47" y="64" width="24" height="46" rx="9" />
+        <circle cx="59" cy="47" r="14" />
+        <path d="M45 42 q14 -16 28 0 q-14 -7 -28 0" fill="currentColor" stroke="none" />
+        <g transform="rotate(-18 62 99)">
+          <ellipse cx="62" cy="99" rx="19" ry="14" fill="#c07a3c" stroke="currentColor" stroke-width="2.5" />
+          <circle cx="62" cy="99" r="4.5" fill="#2a1d12" stroke="none" />
+          <rect x="60" y="95.5" width="42" height="7" rx="3" fill="#8a5a2b" stroke="currentColor" stroke-width="2.5" />
+          <rect x="99" y="92.5" width="11" height="13" rx="2" fill="#6f4522" stroke="currentColor" stroke-width="2.5" />
+          <path d="M66 97.4 L97 96.4 M66 99 L97 99 M66 100.6 L97 101.6" stroke="#efe2c8" stroke-width="0.7" opacity="0.85" />
+        </g>
+        <g class="egg-arm">
+          <path d="M68 72 L78 86 L82 97" />
+        </g>
+      </g>
+      <g class="egg-notes" fill="currentColor" font-family="Georgia, serif" font-size="14" opacity="0">
+        <text x="84" y="70">&#9834;</text>
+        <text x="97" y="50">&#9835;</text>
+      </g>
+    </svg>
+  </button>
+  <p class="egg-caption" id="sankhanil-note" aria-live="polite">psst. click him.</p>
+</div>
+
 <footer>
   First name only, on purpose. No institution named. Updated 2026-12-04. Stay
   tuned for further updates.
@@ -163,6 +194,118 @@
     }
   ]
 }
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  var egg = document.getElementById("egg");
+  var btn = document.getElementById("sankhanil");
+  var note = document.getElementById("sankhanil-note");
+  if (!egg || !btn || !note) return;
+
+  var reduceMotion = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // E, D, C, Am - open-position shapes, strummed low to high.
+  var CHORDS = [
+    [82.41, 123.47, 164.81, 207.65, 246.94, 329.63],
+    [73.42, 110.00, 146.83, 185.00, 220.00, 293.66],
+    [65.41, 98.00, 130.81, 164.81, 196.00, 261.63],
+    [55.00, 82.41, 110.00, 130.81, 164.81, 220.00]
+  ];
+
+  var LINES = [
+    "Sankhanil plays anyway.",
+    "Sankhanil does not need a cord.",
+    "somewhere Chaitu hears this and says #fake.",
+    "Sankhanil: 1. Electricity: 0."
+  ];
+
+  var ctx = null;
+  var chord = 0;
+  var timer = null;
+
+  function audio() {
+    if (!ctx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      ctx = new AC();
+    }
+    if (ctx.state === "suspended") ctx.resume();
+    return ctx;
+  }
+
+  // Karplus-Strong: a burst of noise fed through a short delay line.
+  function pluck(ac, freq, at, dur) {
+    var rate = ac.sampleRate;
+    var period = Math.max(2, Math.round(rate / freq));
+    var len = Math.floor(rate * dur);
+    var buf = ac.createBuffer(1, len, rate);
+    var out = buf.getChannelData(0);
+    var i;
+
+    for (i = 0; i < period; i++) out[i] = Math.random() * 2 - 1;
+    for (i = period; i < len; i++) {
+      var a = out[i - period];
+      var b = i - period - 1 >= 0 ? out[i - period - 1] : a;
+      out[i] = (a + b) * 0.5 * 0.9965;
+    }
+
+    var src = ac.createBufferSource();
+    src.buffer = buf;
+
+    var filter = ac.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.value = 3200;
+
+    var gain = ac.createGain();
+    gain.gain.setValueAtTime(0.0001, at);
+    gain.gain.exponentialRampToValueAtTime(0.22, at + 0.008);
+    gain.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(ac.destination);
+    src.start(at);
+    src.stop(at + dur + 0.02);
+  }
+
+  function strum() {
+    var ac = audio();
+    if (!ac) return false;
+
+    var now = ac.currentTime + 0.02;
+    var voicing = CHORDS[chord];
+    chord = (chord + 1) % CHORDS.length;
+
+    for (var i = 0; i < voicing.length; i++) {
+      pluck(ac, voicing[i], now + i * 0.013, 1.4);
+    }
+    return true;
+  }
+
+  btn.addEventListener("click", function () {
+    if (!strum()) {
+      note.textContent = "no sound here, but he is still a guy with a guitar.";
+      return;
+    }
+
+    note.textContent = LINES[(chord + 3) % LINES.length];
+
+    if (reduceMotion) return;
+
+    egg.classList.remove("playing");
+    void egg.offsetWidth;
+    egg.classList.add("playing");
+
+    window.clearTimeout(timer);
+    timer = window.setTimeout(function () {
+      egg.classList.remove("playing");
+    }, 1100);
+  });
+})();
 </script>
 
 </body>
