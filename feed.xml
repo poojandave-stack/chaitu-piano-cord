@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Chaitu Forgot to Plug In the Cord</title>
+    <link>https://poojandave-stack.github.io/chaitu-piano-cord/</link>
+    <description>An archive of the freshers orientation piano incident, in which Chaitu forgot to plug in the keyboard.</description>
+    <language>en</language>
+    <lastBuildDate>Fri, 04 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://poojandave-stack.github.io/chaitu-piano-cord/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>The Full Story: Chaitu, the Piano and the Unplugged Cord</title>
+      <link>https://poojandave-stack.github.io/chaitu-piano-cord/story.html</link>
+      <guid>https://poojandave-stack.github.io/chaitu-piano-cord/story.html</guid>
+      <description>The walk-up, the silence, the discovery of the cable, and the song that never happened.</description>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Minute by minute: how long the keyboard stayed silent</title>
+      <link>https://poojandave-stack.github.io/chaitu-piano-cord/timeline.html</link>
+      <guid>https://poojandave-stack.github.io/chaitu-piano-cord/timeline.html</guid>
+      <description>A reconstruction from T-10 minutes to the moment somebody pointed at the floor.</description>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Incident report: form PC-01</title>
+      <link>https://poojandave-stack.github.io/chaitu-piano-cord/incident-report.html</link>
+      <guid>https://poojandave-stack.github.io/chaitu-piano-cord/incident-report.html</guid>
+      <description>Root cause: cable on floor. Sound produced: none. Status: closed.</description>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>The ten rules of the cord</title>
+      <link>https://poojandave-stack.github.io/chaitu-piano-cord/rules.html</link>
+      <guid>https://poojandave-stack.github.io/chaitu-piano-cord/rules.html</guid>
+      <description>Ten lessons, plus a glossary in which "chaitu" becomes a verb.</description>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>FAQ: the unplugged keyboard</title>
+      <link>https://poojandave-stack.github.io/chaitu-piano-cord/faq.html</link>
+      <guid>https://poojandave-stack.github.io/chaitu-piano-cord/faq.html</guid>
+      <description>Short, direct answers about what happened and what did not.</description>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+  </channel>
+</rss>
