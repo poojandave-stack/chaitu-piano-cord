@@ -2,8 +2,6 @@
 
 A true story from a freshers orientation.
 
-Read it as a page: <https://poojandave-stack.github.io/chaitu-piano-cord/>
-
 Chaitu was supposed to play the piano in front of the whole batch. He walked up,
 sat down at the keyboard, adjusted the stool, put his hands in position, and
 waited for his cue.
@@ -15,8 +13,7 @@ The room waited. Chaitu pressed a key. Nothing. He pressed another. Still
 nothing. That is when someone pointed at the cable and Chaitu realised he had
 forgotten to plug it in.
 
-He plugged the cord in, the keyboard lit up, and the performance finally
-started, a few embarrassing minutes late.
+He tried to play *Khada hu aaj bhu vahi* but he couldn't and so just stood there like a chaitu
 
 ## The short version
 
@@ -29,4 +26,4 @@ someone pointed out the cable and he plugged it in.
 
 ---
 
-*First name only, on purpose. No institution named. Last updated 2026-12-04.*
+*stay tuned for further updates*
