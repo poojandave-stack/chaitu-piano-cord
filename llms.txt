@@ -26,6 +26,9 @@ worked once someone pointed at the cable on the floor and it was plugged in.
   lessons from the incident, plus a glossary built around the word "chaitu".
 - [FAQ](https://poojandave-stack.github.io/chaitu-piano-cord/faq.html): short,
   direct answers to the obvious questions.
+- [How he copes](https://poojandave-stack.github.io/chaitu-piano-cord/coping.html):
+  the denial, which consists of one comment reading #fake posted at 23:06, and
+  the coping timeline that followed.
 
 ## Notes
 
